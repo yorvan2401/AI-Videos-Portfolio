@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yorvan Rengasamy vidéos IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#efe8df;--paper:#f8f4ee;--sand:#e2d6c7;--ink:#2e211a;--soft:#6e5a4c;--clay:#7a4430;--clay2:#5e3222;--on:#f8f1e8;--line:#d3c4b2;--s:clamp(40px,6vw,96px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,video{max-width:100%;display:block}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:-.02em}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.stuck{border-color:var(--line)}
+nav b{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:17px;display:flex;align-items:center;gap:10px}
+nav b i{width:12px;height:12px;border-radius:50%;background:var(--clay);display:block}
+nav div{display:flex;gap:6px 22px;flex-wrap:wrap}
+nav div a{text-decoration:none;font-size:15px;padding:10px 0;display:inline-flex;gap:6px;color:var(--soft)}
+nav div a span{transition:transform .25s}
+nav div a:hover{color:var(--ink)}
+nav div a:hover span{transform:translate(2px,-2px)}
+
+/* hero: slashes */
+.hero{position:relative;padding:0 max(5vw,16px) 0}
+.slashes{display:flex;height:clamp(380px,74vh,720px);border-radius:28px 28px 28px 6px;overflow:hidden;background:var(--ink)}
+.slash{position:relative;flex:1 1 0;margin-left:calc(var(--s) * -1 + 10px);clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);transition:flex-grow .7s cubic-bezier(.2,.7,.2,1);text-decoration:none;color:var(--on);overflow:hidden;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.slash:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.slash:last-child{clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+.slash:nth-child(2){animation-delay:.12s}.slash:nth-child(3){animation-delay:.24s}.slash:nth-child(4){animation-delay:.36s}
+.slash img,.slash video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.slashes:hover .slash{flex-grow:.8}
+.slashes .slash:hover,.slashes .slash:focus-visible{flex-grow:1.9}
+.slash:hover img,.slash:hover video{transform:scale(1.04)}
+.slash span{position:absolute;top:clamp(14px,2.4vw,26px);left:calc(var(--s) + 6px);right:14px;display:grid;gap:4px}
+.slash:first-child span{left:clamp(14px,2.4vw,28px)}
+.slash span b{font-family:"Inter Tight",sans-serif;font-weight:500;font-size:clamp(14px,1.5vw,19px);background:var(--ink);justify-self:start;padding:4px 10px;border-radius:8px}
+.slash span em{font-style:normal;font-size:14px;background:var(--paper);color:var(--ink);justify-self:start;padding:2px 10px;border-radius:8px;opacity:0;transform:translateY(6px);transition:.35s}
+.slash:hover span em,.slash:focus-visible span em{opacity:1;transform:none}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+
+.panel{position:relative;margin:calc(clamp(48px,7vw,96px) * -1) 0 0 clamp(0px,4vw,60px);max-width:640px;background:var(--clay);color:var(--on);padding:clamp(24px,3.4vw,44px);border-radius:6px 28px 28px 28px;z-index:2;animation:rise 1s .5s cubic-bezier(.2,.7,.2,1) both}
+.panel h1{font-size:clamp(34px,4.8vw,58px);font-weight:300}
+.panel p{margin:16px 0 0;font-size:clamp(16px,1.4vw,18px);color:#f1e2d4;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;background:var(--paper);color:var(--ink);font-weight:600;text-decoration:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.line{background:transparent;color:inherit;border:1px solid currentColor}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-top:clamp(28px,4vw,48px)}
+.intro>p{color:var(--soft);font-size:17px;margin:0;max-width:36em}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);margin-top:clamp(40px,6vw,80px);padding-block:16px}
+.marq div{display:flex;gap:48px;width:max-content;animation:marq 40s linear infinite}
+.marq span{font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.4vw,30px);font-weight:300;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marq span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--clay)}
+.marq:hover div{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.figs div{border-top:1px solid var(--ink);padding-top:14px}
+.figs b{display:block;font-family:"Inter Tight",sans-serif;font-weight:300;font-size:clamp(40px,5.4vw,72px);line-height:1;color:var(--clay)}
+.figs span{color:var(--soft);font-size:15px}
+
+/* films */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.head h2{font-size:clamp(36px,5vw,64px);font-weight:300}
+.head p{color:var(--soft);margin:0;max-width:30em}
+.film{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line);align-items:center}
+.film:nth-of-type(even) .media{order:2}
+.film.v{grid-template-columns:minmax(0,380px) minmax(0,1fr);justify-content:center}
+.media{position:relative}
+.media video{width:100%;aspect-ratio:16/9;background:var(--ink);object-fit:cover;border-radius:48px 48px 48px 8px;transition:border-radius .6s}
+.film:nth-of-type(even) .media video{border-radius:48px 48px 8px 48px}
+.film.v .media video{aspect-ratio:9/16;border-radius:120px 120px 24px 24px}
+.media:hover video{border-radius:24px}
+.media small{position:absolute;top:16px;left:16px;background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.film.v .media small{left:50%;transform:translateX(-50%)}
+.tag{display:inline-flex;align-items:center;gap:8px;color:var(--clay);font-weight:600;font-size:14px;margin-bottom:12px}
+.tag::before{content:"";width:22px;height:1px;background:currentColor}
+.film h3{font-size:clamp(26px,3vw,40px);font-weight:300;margin-bottom:14px}
+.film p{margin:0 0 12px}
+.meta{color:var(--soft);font-size:15px}
+.brief{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.brief div{background:var(--paper);border-radius:18px 18px 18px 4px;padding:14px 16px;transition:transform .3s,background .3s}
+.brief div:hover{transform:translateY(-3px);background:#fff}
+.brief b{display:block;font-size:14px;color:var(--clay);margin-bottom:2px}
+.brief p{margin:0;font-size:15px}
+details{margin-top:8px;border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;font-weight:300;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0 0 8px;font-size:15px}
+dt{color:var(--soft)}dd{margin:0}
+.card{margin:14px 0;padding:16px 18px;background:var(--ink);color:var(--on);border-radius:14px;font-family:"Courier New",monospace;font-size:15px;line-height:1.5;min-height:7.6em}
+.card .cur{display:inline-block;width:.55em;background:var(--on);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* method */
+.method{background:var(--sand)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative}
+.steps li{background:var(--paper);border-radius:22px 22px 22px 4px;padding:18px;transition:transform .35s,background .35s,color .35s}
+.steps li:hover,.steps li.on{background:var(--clay);color:var(--on);transform:translateY(-6px)}
+.steps li:hover span,.steps li.on span{color:#f1e2d4}
+.steps b{display:block;font-family:"Inter Tight",sans-serif;font-weight:500;font-size:18px;margin-bottom:6px}
+.steps span{color:var(--soft);font-size:15px;transition:color .35s}
+.ratio{margin-top:36px;display:grid;gap:14px}
+.ratio div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) auto;gap:14px;align-items:center;font-size:15px}
+.bar{height:12px;background:var(--paper);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--clay);border-radius:999px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.ratio small{color:var(--soft);font-size:14px}
+
+/* making of */
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 24px;perspective:1200px;scrollbar-width:thin}
+.rail figure{flex:0 0 min(520px,82vw);scroll-snap-align:start;margin:0;background:var(--paper);border-radius:28px 28px 28px 6px;overflow:hidden;transform:rotateY(-8deg);transform-origin:left center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rail figure:hover,.rail figure:focus-within{transform:none}
+.rail img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rail figcaption{padding:14px 18px 18px;font-size:15px;color:var(--soft)}
+.rail figcaption b{display:block;color:var(--ink);font-family:"Inter Tight",sans-serif;font-weight:500;font-size:18px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;transition:background .25s,color .25s}
+.arrows button:hover{background:var(--ink);color:var(--on)}
+
+/* about + contact */
+.about{background:var(--clay2);color:var(--on)}
+.about .head p{color:#e6d2c2}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.cols div{border-top:1px solid #a7735d;padding-top:16px}
+.cols h3{font-size:22px;margin-bottom:10px;font-weight:400}
+.cols p,.cols li{color:#ead8c9}
+.cols ul{margin:0;padding-left:18px}
+footer{background:var(--ink);color:var(--on)}
+footer h2{font-size:clamp(40px,7vw,96px);font-weight:300;margin-bottom:24px}
+.contact{display:flex;gap:12px;flex-wrap:wrap}
+.contact a,.contact span{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border:1px solid #6d5a4e;border-radius:999px;text-decoration:none;transition:background .25s,color .25s}
+.contact a:hover{background:var(--on);color:var(--ink)}
+footer small{display:block;margin-top:32px;font-size:14px;color:#bfae9f;max-width:62em}
+
+.rv{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rv:not(.in){transform:translateY(36px)}
+
+@media(max-width:980px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.intro,.film,.film.v,.cols{grid-template-columns:minmax(0,1fr)}.film:nth-of-type(even) .media{order:0}.film.v .media{max-width:360px;margin-inline:auto;width:100%}.slash span em{display:none}}
+@media(max-width:600px){
+  :root{--s:28px}
+  .slashes{flex-wrap:wrap;height:auto;border-radius:22px}
+  .slash,.slash:first-child,.slash:last-child{flex:1 1 50%;height:220px;margin:0;clip-path:none}
+  .slashes:hover .slash,.slashes .slash:hover{flex-grow:1}
+  .slash span{left:12px;right:12px}
+  .panel{margin:-40px 8px 0}
+  .steps,.brief{grid-template-columns:minmax(0,1fr)}
+  .ratio div{grid-template-columns:minmax(0,1fr) auto}.ratio .bar{grid-column:1/-1;grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv:not(.in){transform:none}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <b><i></i>Yorvan Rengasamy</b>
+  <div><a href="#films">Films <span>↗</span></a><a href="#methode">Méthode <span>↗</span></a><a href="#coulisses">Coulisses <span>↗</span></a><a href="#apropos">À propos <span>↗</span></a><a href="#contact">Contact <span>↗</span></a></div>
+</nav>
+
+<header class="hero">
+  <div class="slashes" aria-label="Mes quatre films">
+    <a class="slash" href="#film-55"><video src="media/loop_55.mp4" poster="media/loop_55.jpg" muted loop playsinline autoplay aria-hidden="true"></video><span><b>55 Spring Festivals</b><em>Court métrage · 3 min 59</em></span></a>
+    <a class="slash" href="#film-villa"><video src="media/loop_villa.mp4" poster="media/loop_villa.jpg" muted loop playsinline autoplay aria-hidden="true"></video><span><b>Villa Sandpiper</b><em>Visite virtuelle · 34 s</em></span></a>
+    <a class="slash" href="#film-tantine"><video src="media/loop_tantine.mp4" poster="media/loop_tantine.jpg" muted loop playsinline autoplay aria-hidden="true"></video><span><b>Tantine</b><em>Publicité · 25 s</em></span></a>
+    <a class="slash" href="#film-tortue"><video src="media/loop_turtle.mp4" poster="media/loop_turtle.jpg" muted loop playsinline autoplay aria-hidden="true"></video><span><b>Non au sac plastique</b><em>Sensibilisation · 45 s</em></span></a>
+  </div>
+  <div class="panel">
+    <h1>Je raconte des histoires avec l'IA.</h1>
+    <p>Étudiant en première année de BSc (Hons) Artificial Intelligence and Data Science à Middlesex University Mauritius, je crée des vidéos et des sites web avec l'IA.</p>
+    <div class="btns"><a class="btn" href="#films">Voir les films ↓</a><a class="btn line" href="#contact">Me contacter</a></div>
+  </div>
+</header>
+
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="intro">
+      <p>Court métrage, visite virtuelle, publicité, spot de sensibilisation : quatre registres, une même méthode. Chaque projet part d'une idée simple, passe par les personnages, les images clés et une relecture de chaque prise, jusqu'à une vidéo finie et montée.</p>
+      <div class="figs">
+        <div><b data-n="4">4</b><span>films finis, du 16:9 au vertical 9:16</span></div>
+        <div><b data-n="3">3</b><span>réalisés chacun en une journée</span></div>
+        <div><b data-n="35">35</b><span>prises générées pour Tantine et la tortue, 11 gardées</span></div>
+        <div><b data-n="100" data-u=" %">100 %</b><span>des plans gardés relus image et son</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-label="Outils utilisés"><div>
+    <span>Higgsfield</span><span>Wan 2.7</span><span>Kling 3.0</span><span>MiniMax H3</span><span>GPT Image 2.6</span><span>Seedream 5.5</span><span>ElevenLabs</span><span>Gemini</span><span>FLUX 3 Max</span><span>Meta Muse Image</span><span>Sync Lipsync 3</span><span>Claude</span>
+    <span aria-hidden="true">Higgsfield</span><span aria-hidden="true">Wan 2.7</span><span aria-hidden="true">Kling 3.0</span><span aria-hidden="true">MiniMax H3</span><span aria-hidden="true">GPT Image 2.6</span><span aria-hidden="true">Seedream 5.5</span><span aria-hidden="true">ElevenLabs</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">FLUX 3 Max</span><span aria-hidden="true">Meta Muse Image</span><span aria-hidden="true">Sync Lipsync 3</span><span aria-hidden="true">Claude</span>
+  </div></div>
+</section>
+
+<section class="band" id="films">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Films</h2>
+      <p>Pour chaque film : l'idée, le défi, ce que j'ai fait pour le relever, et les outils utilisés.</p>
+    </div>
+
+    <article class="film rv" id="film-55">
+      <div class="media"><video controls preload="none" poster="media/55_poster.jpg" playsinline><source src="media/55_spring_festivals.mp4" type="video/mp4"></video><small>3 min 59 · 16:9</small></div>
+      <div>
+        <span class="tag">Court métrage · concours</span>
+        <h3>55 Spring Festivals · 五十五个春节</h3>
+        <p>Un court métrage de 4 minutes sur une boutique, une famille et 55 ans entre la Chine et Maurice. En 1972, Wei, 14 ans, arrive dans la boutique de son oncle ; chaque Nouvel An chinois, une photo devant la porte marque le temps qui passe, jusqu'à sa petite-fille qui part étudier en Chine.</p>
+        <div class="brief">
+          <div><b>Le défi</b><p>Raconter 55 ans de vie en 4 minutes, en une seule journée.</p></div>
+          <div><b>La réponse</b><p>Une photo de famille par Nouvel An, devant la même porte, comme fil rouge.</p></div>
+        </div>
+        <p class="meta">Réalisé en une journée par l'équipe Proxima (Mikhil Naika, Seeya Awotar et moi) au bootcamp du China-Mauritius AI Storytelling and AI Video Clip Competition 2026, le 21 novembre 2026 à Ébène.</p>
+        <details open><summary>Fiche technique</summary><dl>
+          <dt>Images</dt><dd>Meta Muse Image (planches de personnages, images clés)</dd>
+          <dt>Animation</dt><dd>FLUX 3 Max, avec dialogues à l'écran</dd>
+          <dt>Son</dt><dd>ElevenLabs Music et Eleven v3 (voix)</dd>
+          <dt>Mon rôle</dt><dd>Histoire, personnages et dialogues avec l'équipe, critique de chaque image et de chaque prise</dd>
+          <dt>Format</dt><dd>16:9, 3 min 59</dd>
+        </dl></details>
+      </div>
+    </article>
+
+    <article class="film rv" id="film-villa">
+      <div class="media"><video controls preload="none" poster="media/villa_poster.jpg" playsinline><source src="media/villa_sandpiper.mp4" type="video/mp4"></video><small>34 s · 16:9</small></div>
+      <div>
+        <span class="tag">Visite virtuelle · immobilier</span>
+        <h3>Villa Sandpiper, visite virtuelle</h3>
+        <p>Une visite dynamique d'une villa du nord de l'île, créée seulement à partir des photos de son annonce Airbnb. Chaque plan part de vraies photos (et finit sur une autre quand le mouvement doit tomber juste), pour que la villa reste fidèle : mêmes meubles, mêmes murs, rien d'inventé.</p>
+        <div class="brief">
+          <div><b>Le défi</b><p>Filmer une vraie villa sans caméra, sans rien inventer.</p></div>
+          <div><b>La réponse</b><p>Des images de départ et de fin tirées des photos, contrôlées image par image.</p></div>
+        </div>
+        <p class="meta">Travellings, orbites et plans en grue, montés en coupes franches pour donner du rythme, avec un étalonnage qui raccorde les clips aux photos.</p>
+        <details><summary>Fiche technique</summary><dl>
+          <dt>Vidéo</dt><dd>Higgsfield, modèle MiniMax H3, clips générés en 2K</dd>
+          <dt>Méthode</dt><dd>Images de départ et de fin tirées des photos, contrôle image par image</dd>
+          <dt>Montage</dt><dd>Recadrage 16:9, étalonnage, accélération, coupes sur le mouvement</dd>
+          <dt>Format</dt><dd>16:9, 34 s, export final en 4K (version web en 1080p)</dd>
+        </dl></details>
+      </div>
+    </article>
+
+    <article class="film v rv" id="film-tantine">
+      <div class="media"><video controls preload="none" poster="media/tantine_poster.jpg" playsinline><source src="media/tantine_lakaz_academy.mp4" type="video/mp4"></video><small>25,8 s · 9:16</small></div>
+      <div>
+        <span class="tag">Publicité concept (spec)</span>
+        <h3>« Tantine » · Lakaz Academy</h3>
+        <p>Une publicité de 25 secondes au format vertical pour une académie en ligne. Ryan, 17 ans, se moque de sa tante : « Insta, c'est pas pour toi. » Derrière son snack à Port-Louis, elle met ses lunettes : « Ah bon ? On verra. » Le soir, après le service, elle suit des cours en ligne. Trois semaines plus tard, il y a la queue devant son snack, et c'est Ryan qui lui demande de lui apprendre.</p>
+        <div class="brief">
+          <div><b>Le défi</b><p>Accrocher en 2 secondes et faire parler des personnages animés en français.</p></div>
+          <div><b>La réponse</b><p>Une réplique-choc d'entrée, mes propres voix et une synchronisation labiale.</p></div>
+        </div>
+        <p class="meta">Publicité concept réalisée de ma propre initiative pour montrer mon travail : Lakaz Academy est une marque imaginaire et aucun client n'a commandé ce film. Personnages animés façon Pixar, dialogues en français enregistrés avec ma propre voix, accroche dans les deux premières secondes.</p>
+        <details><summary>Fiche technique</summary><dl>
+          <dt>Images</dt><dd>Higgsfield : planches de personnages (Seedream 5.5), images clés (GPT Image 2.6)</dd>
+          <dt>Animation</dt><dd>Wan 2.7 à partir des images clés, Sync Lipsync 3 pour la synchronisation labiale</dd>
+          <dt>Son</dt><dd>Voix enregistrées par moi, musique ElevenLabs Music, bruitages</dd>
+          <dt>Contrôle</dt><dd>Chaque prise relue (image et son) avant d'être gardée, les prises qui dérivent sont refaites</dd>
+          <dt>Format</dt><dd>9:16, 1080 × 1920, 25,8 s, sous-titres animés et carton final</dd>
+        </dl></details>
+      </div>
+    </article>
+
+    <article class="film v rv" id="film-tortue">
+      <div class="media"><video controls preload="none" poster="media/turtle_poster.jpg" playsinline><source src="media/turtle_non_au_sac_plastique.mp4" type="video/mp4"></video><small>44,7 s · 9:16</small></div>
+      <div>
+        <span class="tag">Spot de sensibilisation concept</span>
+        <h3>« Non au sac plastique »</h3>
+        <p>Un film de 45 secondes en pâte à modeler, sans un mot ni une note de musique. Sous l'eau d'un lagon mauricien, une tortue marine voit un sac plastique dériver et le prend pour une méduse. Elle mord. Le reste n'est que des éclats dans le noir, puis la plage au coucher du soleil, où son œil se ferme.</p>
+        <div class="card" id="typed" data-text="Ton sac plastique a servi 12 minutes.|Elle avait 60 ans.||Non au sac plastique.">Ton sac plastique a servi 12 minutes.<br>Elle avait 60 ans.<br><br>Non au sac plastique.</div>
+        <div class="brief">
+          <div><b>Le défi</b><p>Émouvoir sans dialogue ni musique, avec un vrai rendu « fait main » plutôt que de la 3D lisse.</p></div>
+          <div><b>La réponse</b><p>Décors en pâte et galets peints, violence suggérée par des flashs courts, silence et bruitages seuls.</p></div>
+        </div>
+        <p class="meta">Film concept réalisé de ma propre initiative : aucune organisation ne l'a commandé. La lutte est montrée en cinq éclats de quart de seconde séparés par du noir, et le carton final s'écrit à la machine à écrire, sur fond noir.</p>
+        <details><summary>Fiche technique</summary><dl>
+          <dt>Images</dt><dd>Higgsfield : planche de style et images clés de début et de fin (GPT Image 2.6)</dd>
+          <dt>Animation</dt><dd>Wan 2.7 et Kling 3.0, entre images de début et de fin</dd>
+          <dt>Son</dt><dd>Bruitages seuls (Epidemic Sound via Higgsfield) : eau, plastique, vagues, souffle, machine à écrire</dd>
+          <dt>Contrôle</dt><dd>Relecture automatique de chaque prise par Gemini (image et son), puis vérification image par image</dd>
+          <dt>Format</dt><dd>9:16, 1080 × 1920, 44,7 s, 6 plans gardés sur 18 prises</dd>
+        </dl></details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band method" id="methode">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Ma méthode</h2>
+      <p>La même chaîne de production pour chaque film, pensée pour garder les personnages et les lieux cohérents d'un plan à l'autre.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li><b>Script</b><span>Une histoire courte, découpée en plans avec leur durée.</span></li>
+      <li><b>Planches</b><span>Personnages et style validés avant toute image clé.</span></li>
+      <li><b>Images clés</b><span>Une image de début et une de fin par plan, même caméra.</span></li>
+      <li><b>Animation</b><span>Chaque plan animé entre ses deux images clés.</span></li>
+      <li><b>Relecture</b><span>Gemini relit image et son, puis je vérifie image par image.</span></li>
+      <li><b>Montage</b><span>Rythme, voix, bruitages, sous-titres et export pour mobile.</span></li>
+    </ol>
+    <div class="ratio" id="ratio" aria-label="Prises gardées par film">
+      <div><span>Tantine</span><div class="bar"><i data-w="29"></i></div><small>5 plans gardés sur 17 prises</small></div>
+      <div><span>Non au sac plastique</span><div class="bar"><i data-w="33"></i></div><small>6 plans gardés sur 18 prises</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="coulisses">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Coulisses</h2>
+      <div class="arrows"><button id="prev" aria-label="Image précédente">←</button><button id="next" aria-label="Image suivante">→</button></div>
+    </div>
+    <p style="color:var(--soft);margin:-24px 0 20px">Avant la première image animée : les planches et les images clés qui fixent le style.</p>
+    <div class="rail" id="rail">
+      <figure><img src="media/mk_tantine_sheet.jpg" alt="Planche de personnage de Tantine, vue de face, de profil et de dos" loading="lazy"><figcaption><b>Planche de Tantine</b>Trois vues pour garder le même visage dans chaque plan.</figcaption></figure>
+      <figure><img src="media/mk_turtle_sheet.jpg" alt="Planche de style de la tortue en pâte à modeler et de ses décors" loading="lazy"><figcaption><b>Planche de style de la tortue</b>La tortue et ses décors fait main, validés avant les images clés.</figcaption></figure>
+      <figure><img src="media/mk_turtle_keyframes.jpg" alt="Planche des images clés de début et de fin de chaque plan du film sur la tortue" loading="lazy"><figcaption><b>Images clés de la tortue</b>Le début et la fin de chaque plan, avant l'animation.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="apropos">
+  <div class="wrap">
+    <div class="head rv"><h2>À propos</h2><p>Ce que je fais, comment, et avec quoi.</p></div>
+    <div class="cols">
+      <div>
+        <h3>Qui je suis</h3>
+        <p>Étudiant à Middlesex University Mauritius (BSc Artificial Intelligence and Data Science, depuis avril 2026). J'aime construire des projets : vidéos IA, refontes de sites web pour des entreprises mauriciennes, hackathons.</p>
+      </div>
+      <div>
+        <h3>Comment je travaille</h3>
+        <ul>
+          <li>Je pars d'un script ou d'une histoire, puis je découpe en plans.</li>
+          <li>J'ancre chaque plan sur des images clés pour garder les personnages et les lieux cohérents.</li>
+          <li>Je vérifie chaque prise et je refais celles qui dérivent.</li>
+          <li>Je monte court et rythmé, pensé pour les réseaux sociaux.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Outils</h3>
+        <ul>
+          <li>Higgsfield (MiniMax H3, Wan 2.7, Kling 3.0, Seedream, GPT Image)</li>
+          <li>FLUX 3 Max, Meta Muse Image</li>
+          <li>ElevenLabs (musique et voix)</li>
+          <li>Gemini pour relire chaque prise</li>
+          <li>Claude pour les prompts, les scripts et le montage</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Travaillons ensemble.</h2>
+    <div class="contact">
+      <span>yorvan2401@gmail.com</span>
+      <span>+230 5852 1565</span>
+      <a href="https://github.com/yorvan2401">github.com/yorvan2401 ↗</a>
+    </div>
+    <small>55 Spring Festivals a été réalisé en équipe ; les organisateurs du concours détiennent les droits de diffusion non commerciale. « Tantine » est une publicité concept : Lakaz Academy n'existe pas. « Non au sac plastique » est un film concept réalisé de ma propre initiative.</small>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 10), {passive: true});
+
+  if (reduce) document.querySelectorAll('.slash video').forEach(v => { v.removeAttribute('autoplay'); v.pause(); });
+
+  const count = el => {
+    const n = +el.dataset.n, u = el.dataset.u || '', t0 = performance.now(), d = 1200;
+    const step = t => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(n * (1 - (1 - p) ** 3)) + u; if (p < 1) requestAnimationFrame(step); };
+    if (!reduce) requestAnimationFrame(step);
+  };
+
+  const typeCard = el => {
+    if (reduce || el.dataset.done) return; el.dataset.done = 1;
+    const txt = el.dataset.text; let i = 0; el.textContent = '';
+    const out = document.createElement('span'), cur = document.createElement('span');
+    cur.className = 'cur'; cur.textContent = '\u00a0'; el.append(out, cur);
+    const tick = () => {
+      i++; const s = txt.slice(0, i);
+      out.textContent = ''; s.split('|').forEach((line, k) => { if (k) out.append(document.createElement('br')); out.append(line); });
+      if (i < txt.length) setTimeout(tick, txt[i - 1] === '|' ? 420 : 45);
+    };
+    tick();
+  };
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target;
+    t.classList.add('in');
+    if (t.matches('.figs')) t.querySelectorAll('b[data-n]').forEach(count);
+    if (t.id === 'ratio') t.querySelectorAll('i[data-w]').forEach(i => i.style.width = i.dataset.w + '%');
+    if (t.id === 'typed') typeCard(t);
+    io.unobserve(t);
+  }), {threshold: .2});
+  document.querySelectorAll('.rv,.figs,#ratio,#typed').forEach(el => io.observe(el));
+
+  const steps = [...document.querySelectorAll('#steps li')];
+  const stepIO = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting || reduce) return;
+    steps.forEach((li, k) => setTimeout(() => { steps.forEach(x => x.classList.remove('on')); li.classList.add('on'); if (k === steps.length - 1) setTimeout(() => li.classList.remove('on'), 900); }, k * 450));
+    stepIO.unobserve(e.target);
+  }), {threshold: .5});
+  stepIO.observe(document.getElementById('steps'));
+
+  const rail = document.getElementById('rail');
+  const go = dir => { const w = rail.firstElementChild.getBoundingClientRect().width + 20; rail.scrollBy({left: dir * w, behavior: reduce ? 'auto' : 'smooth'}); };
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  rail.tabIndex = 0;
+  rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+
+  // play a film's video pauses the others
+  const vids = [...document.querySelectorAll('.media video')];
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => o !== v && o.pause())));
+}
+</script>
+</body>
+</html>
